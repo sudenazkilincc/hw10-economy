@@ -35,3 +35,14 @@ for item in items:
         categories[cat] = 1
 
 top(categories, 5)
+
+print("\n--- Q2: 5 Most Expensive Items (Buy) ---")
+buy_pairs = []
+for item in items:
+    if item[B] != "NA":
+        buy_pairs.append((int(item[B]), item[N]))
+
+buy_pairs.sort(reverse=True)
+for i in range(5):
+    price, name = buy_pairs[i]
+    print(f"{i + 1}. {name:<35} {price:>10,}")
