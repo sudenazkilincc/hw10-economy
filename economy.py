@@ -121,3 +121,29 @@ print(
 )
 print("Top 3 categories with unbuyable items:")
 top(na_by_cat, 3)
+
+top_cat = ""
+for cat in categories:
+    if top_cat == "" or categories[cat] > categories[top_cat]:
+        top_cat = cat
+
+most_exp_price, most_exp_name = buy_pairs[0]
+n = len(items)
+
+print("\n" + "=" * 50)
+print(f"{'ACNH ECONOMY REPORT':^50}")
+print("=" * 50)
+print(f"{'Total items':<22}{n:>28,}")
+print(f"{'Categories':<22}{len(categories):>28,}")
+print(f"{'Biggest category':<22}{top_cat:>28}")
+print("-" * 50)
+print(f"{'Most expensive buy':<22}{most_exp_price:>28,}")
+print(f"{'Top item name':<22}{most_exp_name:>28}")
+print(f"{'Highest avg sell':<22}{highest_cat:>28}")
+print(f"{'Lowest avg sell':<22}{lowest_cat:>28}")
+print("-" * 50)
+print(f"{'Sell and buy items':<22}{both:>28,}")
+print(f"{'Avg sell / buy':<22}{avg_percent:>27.1f}%")
+print(f"{'Follows buy // 4':<22}{match / both * 100:>27.1f}%")
+print(f"{'Unbuyable (NA)':<22}{not_buyable / n * 100:>27.1f}%")
+print("=" * 50)
