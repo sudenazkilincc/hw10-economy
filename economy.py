@@ -102,3 +102,22 @@ print(f"Items with both sell and buy: {both:,}")
 print(f"Follows sell == buy // 4    : {match:,} ({match / both * 100:.1f}%)")
 print(f"Average sell / buy ratio    : {avg_percent:.1f}%")
 print("Design note: Lower sell price (~25%) stops buy-sell money tricks.")
+
+print("\n--- Q5: Unbuyable Items by Category ---")
+not_buyable = 0
+na_by_cat = {}
+
+for item in items:
+    if item[B] == "NA":
+        not_buyable += 1
+        cat = item[C]
+        if cat in na_by_cat:
+            na_by_cat[cat] += 1
+        else:
+            na_by_cat[cat] = 1
+
+print(
+    f"Unbuyable items (buy == NA): {not_buyable:,} ({not_buyable / len(items) * 100:.1f}%)"
+)
+print("Top 3 categories with unbuyable items:")
+top(na_by_cat, 3)
