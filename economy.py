@@ -23,3 +23,15 @@ def top(counts, n):
     for i in range(n):
         count, key = pairs[i]
         print(f"{i + 1}. {key:<30} {count:>8,}")
+
+
+print("\n--- Q1: Top 5 Categories ---")
+categories = {}
+for item in items:
+    cat = item[C]
+    if cat in categories:
+        categories[cat] += 1
+    else:
+        categories[cat] = 1
+
+top(categories, 5)
