@@ -77,3 +77,28 @@ avg_pairs.sort()
 lowest_avg, lowest_cat = avg_pairs[0]
 print(f"\nHighest average: {highest_cat} ({highest_avg:,.1f})")
 print(f"Lowest average : {lowest_cat} ({lowest_avg:,.1f})")
+
+print("\n--- Q4: The Sell vs. Buy Rule ---")
+both = 0
+match = 0
+total_percent = 0
+shown = 0
+
+for item in items:
+    if item[S] != "NA" and item[B] != "NA":
+        sell = int(item[S])
+        buy = int(item[B])
+        if buy > 0:
+            both += 1
+            total_percent += sell / buy * 100
+            if sell == buy // 4:
+                match += 1
+            elif shown < 5:
+                print(f"Different: {item[N]} (sell {sell:,}, buy {buy:,})")
+                shown += 1
+
+avg_percent = total_percent / both
+print(f"Items with both sell and buy: {both:,}")
+print(f"Follows sell == buy // 4    : {match:,} ({match / both * 100:.1f}%)")
+print(f"Average sell / buy ratio    : {avg_percent:.1f}%")
+print("Design note: Lower sell price (~25%) stops buy-sell money tricks.")
